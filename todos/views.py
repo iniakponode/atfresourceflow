@@ -1,18 +1,22 @@
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
 from .forms import TodoListForm
-from .models import TodoList
 
 
 @never_cache
 @login_required
 @require_safe
 def todo_lists(request):
-    return render(request, "lists.html", {"lists": request.user.todo_lists.all()})
+    lists = request.user.todo_lists.annotate(
+        open_item_count=Count("items", filter=Q(items__is_completed=False)),
+    ).order_by("name", "pk")
+    return render(request, "lists.html", {"lists": lists})
 
 
 @never_cache
@@ -25,10 +29,11 @@ def create_list(request):
         form.save()
         return redirect("todo_lists")
 
-    return render(request, "todos/list_form.html", {
+    return render(request, "todos/form.html", {
         "form": form,
         "title": "New list",
         "submit_label": "Create list",
+        "cancel_url": reverse("todo_lists"),
     })
 
 
@@ -45,10 +50,11 @@ def rename_list(request, list_id):
             raise Http404
         return redirect("todo_lists")
 
-    return render(request, "todos/list_form.html", {
+    return render(request, "todos/form.html", {
         "form": form,
         "title": "Rename list",
         "submit_label": "Save changes",
+        "cancel_url": reverse("todo_lists"),
     })
 
 

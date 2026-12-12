@@ -5,7 +5,7 @@
 {% block body %}
     <main class="workspace">
         <h1>Delete list?</h1>
-        <p><strong>{{ todo_list.name }}</strong> will be permanently deleted.</p>
+        <p><strong>{{ todo_list.name }}</strong> and its items will be permanently deleted.</p>
         <form class="list-form" method="post">
             {% csrf_token %}
             <div class="list-actions">

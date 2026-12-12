@@ -281,6 +281,7 @@ a.button {
 
 .workspace h1 {
     margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
 }
 
 .workspace > p,
@@ -318,7 +319,8 @@ a.button {
 }
 
 .list-heading > div,
-.list-row h2 {
+.list-summary,
+.item-content {
     min-width: 0;
 }
 
@@ -336,11 +338,51 @@ a.button {
     border-radius: 0.75rem;
 }
 
-.list-row h2 {
+.list-summary,
+.item-content {
     flex: 1 1 12rem;
-    margin: 0;
     overflow-wrap: anywhere;
+}
+
+.list-summary h2 {
+    margin: 0;
     font-size: 1.05rem;
+}
+
+.list-summary p,
+.item-status {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+}
+
+.item-add {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.item-add > div {
+    flex: 1 1 15rem;
+    min-width: 0;
+}
+
+.item-completed {
+    background: #f4f8f5;
+}
+
+.item-completed .item-label {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.item-status {
+    display: block;
 }
 
 .list-form {
