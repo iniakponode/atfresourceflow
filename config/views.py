@@ -1,5 +1,4 @@
 from django.contrib.auth import get_user_model, login
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.db import IntegrityError, transaction
 from django.http import HttpResponseRedirect
@@ -8,7 +7,7 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import require_http_methods
 
 
 @sensitive_post_parameters("password1", "password2")
@@ -41,10 +40,3 @@ def sign_up(request):
             return HttpResponseRedirect(next_url or reverse("todo_lists"))
 
     return render(request, "registration/sign_up.html", {"form": form, "next": next_url})
-
-
-@never_cache
-@login_required
-@require_safe
-def todo_lists(request):
-    return render(request, "lists.html")

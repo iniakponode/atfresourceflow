@@ -1,6 +1,6 @@
 # Resource Flow To-Do
 
-Resource Flow To-Do is a web app for the ATF AI Challenge warm-up. The current build supports account creation with a username and password, sign-in and sign-out. The **Your lists** page requires sign-in.
+Resource Flow To-Do is a web app for the ATF AI Challenge warm-up. Users can register with a username and password, sign in and sign out. On **Your lists**, each user can create, rename and delete their own lists.
 
 ## Stack and hosting
 
@@ -32,8 +32,8 @@ export DJANGO_DEBUG=1
 .venv/bin/python manage.py runserver
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and choose **Create an account**. After registering, you’ll land on **Your lists**. To check the sign-in flow, sign out and sign back in with the same username and password. Both are case-sensitive.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and choose **Create an account**. On **Your lists**, choose **Create list** to add a named list. Use **Rename** to change its name or **Delete** to open the confirmation page. To check that accounts have separate lists, sign out and create a second account.
 
 ## Known limitations
 
-The **Your lists** page is a placeholder. List and item management are still in development.
+Managing individual items within lists is still in development.
