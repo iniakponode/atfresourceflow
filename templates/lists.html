@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Your lists{% endblock %}
+
+{% block body %}
+    <main class="workspace">
+        <h1>Your lists</h1>
+        <p>Signed in as <strong>{{ user.get_username }}</strong></p>
+        <div class="empty-state">
+            <p>List creation is coming soon.</p>
+        </div>
+    </main>
+{% endblock %}

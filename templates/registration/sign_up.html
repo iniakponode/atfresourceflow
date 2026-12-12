@@ -1,0 +1,8 @@
+{% extends "registration/base.html" %}
+
+{% block title %}Create an account{% endblock %}
+{% block heading %}Create an account{% endblock %}
+{% block submit %}Create account{% endblock %}
+{% block alternative %}
+    Already have an account? <a href="{% url 'sign_in' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">Sign in</a>
+{% endblock %}

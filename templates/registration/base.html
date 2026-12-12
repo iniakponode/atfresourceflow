@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <main class="auth-layout">
+        <div class="auth-art" aria-hidden="true">
+            <div class="illustration">
+                <span class="illustration-row illustration-checked"></span>
+                <span class="illustration-row"></span>
+                <span class="illustration-row"></span>
+            </div>
+        </div>
+        <div class="auth-content">
+            <h1>{% block heading %}{% endblock %}</h1>
+            <form class="auth-form" method="post" novalidate>
+                {% csrf_token %}
+                {{ form.as_div }}
+                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                <button class="button button-primary" type="submit">{% block submit %}{% endblock %}</button>
+            </form>
+            <p class="auth-alternative">{% block alternative %}{% endblock %}</p>
+        </div>
+    </main>
+{% endblock %}
