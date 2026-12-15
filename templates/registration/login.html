@@ -1,0 +1,8 @@
+{% extends "registration/base.html" %}
+
+{% block title %}Sign in{% endblock %}
+{% block heading %}Sign in{% endblock %}
+{% block submit %}Sign in{% endblock %}
+{% block alternative %}
+    New to Resource Flow? <a href="{% url 'sign_up' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">Create an account</a>
+{% endblock %}

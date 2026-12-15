@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} | Resource Flow To-Do</title>
+    <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark" aria-hidden="true"></span>
+                Resource Flow To-Do
+            </a>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'sign_out' %}">
+                    {% csrf_token %}
+                    <button class="button button-secondary" type="submit">Sign out</button>
+                </form>
+            {% endif %}
+        </div>
+    </header>
+    {% block body %}{% endblock %}
+</body>
+</html>
