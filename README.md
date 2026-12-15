@@ -7,6 +7,14 @@ Resource Flow To-Do is a web app for the ATF AI Challenge warm-up. Each account 
 - **Stack:** Python 3.12–3.14, Django 5.2, and SQLite (server-rendered HTML/CSS, no frontend build step).
 - **Hosting:** Deployed on **PythonAnywhere** over HTTPS with `DJANGO_DEBUG=0`, secure session/CSRF cookies, and a persistent SQLite database configured via `DJANGO_DB_PATH`.
 - **Live URL:** [https://atfresourceflow.pythonanywhere.com/](https://atfresourceflow.pythonanywhere.com/)
+- **Repository:** [https://github.com/iniakponode/atfresourceflow](https://github.com/iniakponode/atfresourceflow)
+
+## Test account
+
+A dedicated demo account is seeded on the live site with a list containing both open and completed items so reviewers can sign in right away (both fields are case-sensitive):
+
+- **Username:** `UrScientificHR`
+- **Password:** `9Ucm3wei3WAk3Vh`
 
 ## Run locally
 
