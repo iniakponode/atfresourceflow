@@ -150,3 +150,38 @@ class AccountFlowTests(TestCase):
         self.assertEqual(client.post(signout).status_code, 403)
         self.assertRedirects(client.post(signout, {"csrfmiddlewaretoken": token}), signin)
         self.assertRedirects(client.get(lists), f"{signin}?next={lists}")
+
+    def test_stale_sign_in_form_after_sign_out_links_to_a_fresh_page(self):
+        client = Client(enforce_csrf_checks=True, headers={"Origin": "https://testserver"})
+        signin = reverse("sign_in")
+        signout = reverse("sign_out")
+        lists = reverse("todo_lists")
+        home = reverse("home")
+        credentials = {"username": self.user.username, "password": self.password}
+
+        self.assertContains(client.get(signin, secure=True), "Sign in")
+        old_token = client.cookies["csrftoken"].value
+        first_sign_in = client.post(
+            signin, {**credentials, "csrfmiddlewaretoken": old_token}, secure=True,
+        )
+        self.assertRedirects(first_sign_in, lists, fetch_redirect_response=False)
+
+        current_token = client.cookies["csrftoken"].value
+        self.assertNotEqual(old_token, current_token)
+        signed_out = client.post(signout, {"csrfmiddlewaretoken": current_token}, secure=True)
+        self.assertRedirects(signed_out, signin, fetch_redirect_response=False)
+
+        rejected = client.post(
+            signin, {**credentials, "csrfmiddlewaretoken": old_token}, secure=True,
+        )
+        self.assertTemplateUsed(rejected, "403_csrf.html")
+        self.assertContains(rejected, f'href="{home}">Back to Resource Flow To-Do', status_code=403)
+        self.assertNotIn("_auth_user_id", client.session)
+
+        fresh_form = client.get(home, secure=True, follow=True)
+        self.assertContains(fresh_form, "Sign in")
+        fresh_token = client.cookies["csrftoken"].value
+        signed_back_in = client.post(
+            signin, {**credentials, "csrfmiddlewaretoken": fresh_token}, secure=True,
+        )
+        self.assertRedirects(signed_back_in, lists, fetch_redirect_response=False)
