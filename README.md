@@ -4,7 +4,9 @@ Resource Flow To-Do is a web app for the ATF AI Challenge warm-up. Each account 
 
 ## Stack and hosting
 
-Python 3.12-3.14, Django 5.2 and SQLite. The current build runs locally. A public demo of the full app is pending.
+- **Stack:** Python 3.12–3.14, Django 5.2, and SQLite (server-rendered HTML/CSS, no frontend build step).
+- **Hosting:** Deployed on **PythonAnywhere** over HTTPS with `DJANGO_DEBUG=0`, secure session/CSRF cookies, and a persistent SQLite database configured via `DJANGO_DB_PATH`.
+- **Live URL:** [https://atfresourceflow.pythonanywhere.com/](https://atfresourceflow.pythonanywhere.com/)
 
 ## Run locally
 
@@ -51,3 +53,9 @@ On macOS and Linux, use `.venv/bin/python` in place of `.\.venv\Scripts\python.e
 | Unit tests | Validate list names and item text, including required values, length limits and which fields a form can set. |
 | Integration tests | Exercise registration, sign-in, list and item actions, account isolation, cross-site request forgery (CSRF) protection and recovery, and saved data after sign-out and sign-in. |
 | Manual browser check | Follow the walkthrough above. Sign back in with the original account to check that its lists and item statuses persist. On the hosted site, check that the sign-in page loads over HTTPS and that completed items are visually distinct. |
+
+## Known issues and notes
+
+- **Case-sensitive usernames:** On the current Django + SQLite setup, both usernames and passwords are case-sensitive when signing in.
+- **Single-instance SQLite database:** Production persistence uses a single SQLite file on PythonAnywhere (`DJANGO_DB_PATH`), which is suitable for this single-instance deployment rather than multi-node horizontal scaling.
+- **No self-service password reset:** Password reset by email is not implemented in this warm-up release.
