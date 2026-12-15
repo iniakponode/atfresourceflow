@@ -33,3 +33,21 @@ export DJANGO_DEBUG=1
 ```
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and choose **Create an account**. On **Your lists**, create a list, then select its name to open it. Add an item and use **Mark done** or **Reopen** to see the open-item count change. Use **Edit** to update an item or **Delete** to open its confirmation page. Sign out and create a second account to check that each account sees its own lists.
+
+## Test the app
+
+Run these commands from the project directory with the development environment variables set as above. The tests create a separate database.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python.exe manage.py test
+```
+
+On macOS and Linux, use `.venv/bin/python` in place of `.\.venv\Scripts\python.exe`.
+
+| Checks | Coverage |
+| --- | --- |
+| Unit tests | Validate list names and item text, including required values, length limits and which fields a form can set. |
+| Integration tests | Exercise registration, sign-in, list and item actions, account isolation, cross-site request forgery (CSRF) protection and recovery, and saved data after sign-out and sign-in. |
+| Manual browser check | Follow the walkthrough above. Sign back in with the original account to check that its lists and item statuses persist. On the hosted site, check that the sign-in page loads over HTTPS and that completed items are visually distinct. |
