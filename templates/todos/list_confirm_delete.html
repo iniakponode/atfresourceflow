@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Delete list{% endblock %}
+
+{% block body %}
+    <main class="workspace">
+        <h1>Delete list?</h1>
+        <p><strong>{{ todo_list.name }}</strong> will be permanently deleted.</p>
+        <form class="list-form" method="post">
+            {% csrf_token %}
+            <div class="list-actions">
+                <a class="button button-secondary" href="{% url 'todo_lists' %}">Cancel</a>
+                <button class="button button-danger" type="submit">Delete list</button>
+            </div>
+        </form>
+    </main>
+{% endblock %}

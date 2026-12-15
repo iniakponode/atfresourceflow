@@ -4,10 +4,31 @@
 
 {% block body %}
     <main class="workspace">
-        <h1>Your lists</h1>
-        <p>Signed in as <strong>{{ user.get_username }}</strong></p>
-        <div class="empty-state">
-            <p>List creation is coming soon.</p>
+        <div class="list-heading">
+            <div>
+                <h1>Your lists</h1>
+                <p>Signed in as <strong>{{ user.get_username }}</strong></p>
+            </div>
+            <a class="button button-primary" href="{% url 'create_list' %}">Create list</a>
         </div>
+        {% if lists %}
+            <ul class="list-rows">
+                {% for todo_list in lists %}
+                    <li class="list-row">
+                        <h2>{{ todo_list.name }}</h2>
+                        <div class="list-actions">
+                            <a class="button button-secondary" href="{% url 'rename_list' todo_list.pk %}"
+                               aria-label="Rename {{ todo_list.name }}">Rename</a>
+                            <a class="button button-secondary" href="{% url 'delete_list' todo_list.pk %}"
+                               aria-label="Delete {{ todo_list.name }}">Delete</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state">
+                <p>You have no lists yet.</p>
+            </div>
+        {% endif %}
     </main>
 {% endblock %}
