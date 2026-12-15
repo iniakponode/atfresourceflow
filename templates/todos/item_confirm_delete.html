@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Delete item{% endblock %}
+
+{% block body %}
+    <main class="workspace">
+        <h1>Delete item?</h1>
+        <p><strong>{{ item.text }}</strong> will be permanently deleted.</p>
+        <form class="list-form" method="post">
+            {% csrf_token %}
+            <div class="list-actions">
+                <a class="button button-secondary" href="{% url 'list_detail' item.todo_list_id %}">Cancel</a>
+                <button class="button button-danger" type="submit">Delete item</button>
+            </div>
+        </form>
+    </main>
+{% endblock %}

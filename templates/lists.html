@@ -15,7 +15,10 @@
             <ul class="list-rows">
                 {% for todo_list in lists %}
                     <li class="list-row">
-                        <h2>{{ todo_list.name }}</h2>
+                        <div class="list-summary">
+                            <h2><a href="{% url 'list_detail' todo_list.pk %}">{{ todo_list.name }}</a></h2>
+                            <p>{{ todo_list.open_item_count }} open item{{ todo_list.open_item_count|pluralize }}</p>
+                        </div>
                         <div class="list-actions">
                             <a class="button button-secondary" href="{% url 'rename_list' todo_list.pk %}"
                                aria-label="Rename {{ todo_list.name }}">Rename</a>
